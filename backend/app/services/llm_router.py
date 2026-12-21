@@ -678,7 +678,7 @@ async def generate_character_reply(
         system_prompt=system_prompt,
         history=history,
         provider_override=provider_override,
-        max_tokens=650,
+        max_tokens=1200,
         temperature=0.85,
         plan_tier=plan_tier,
     )

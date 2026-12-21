@@ -739,27 +739,32 @@ def generate_turn_choices(
         )
         return [o1, o2, o3]
 
-    # 1-on-1 Otome / Character Chat choices — varied lengths & rhythms, rotating across turns
+    # 1-on-1 Otome / Character Chat choices — lush novel-style multi-paragraph drafts with varied rhythm
     seed = (len(assistant_text) + affinity_score) % 3
 
     if has_offer:
         pool1 = [
             (
                 f"Accept {target}'s offer & step closer",
-                f'"Alright... you\'ve got yourself a deal. Just don\'t expect me to go easy on you if you regret it later."\n\n'
-                f"{actor} steps closer to {target}, closing the quiet space between them with a faint, lingering smile. "
-                f"For a brief second, the tension in the room softens into something far more dangerous than a truce.\n\n"
-                f'"So — what\'s our first move?"',
+                f"{actor} doesn't answer right away.\n\n"
+                f"For a quiet heartbeat, the only sound between them is the slow shift of breath and the weight of what {target} just put on the table. "
+                f"Maybe it's reckless to say yes. Maybe it's even more reckless to walk away now.\n\n"
+                f"{actor} steps closer anyway, closing the careful distance between them until {target}'s eyes are impossible to look away from.\n\n"
+                f'"Alright... you\'ve got yourself a deal, {target}. Just don\'t expect me to go easy on you if you regret it later. So — what\'s our first move?"',
             ),
             (
                 f"Take {target}'s hand & play along",
                 f'"Fine. If you\'re really offering, I\'d be a fool to turn you down."\n\n'
-                f"{actor} reaches out smoothly without breaking eye contact, watching {target}'s expression closely to see if {{subj}} expected that answer.",
+                f"{actor} hesitates for half a second — just long enough to weigh the danger — before reaching out smoothly without breaking eye contact. "
+                f"Fingers brush against {target}'s, steady and surprisingly warm, while {actor} studies {{poss}} expression to see whether {{subj}} actually expected that answer.\n\n"
+                f'"Don\'t look so surprised. Lead the way."',
             ),
             (
-                f"Agree — on one condition",
-                f'"I\'ll accept... on one condition. No more half-truths, {target}. If we\'re doing this, I want to know what you\'re actually thinking."\n\n'
-                f"{actor} tilts a head and takes a deliberate half-step forward, holding {{poss}} gaze steadily until the silence answers first.",
+                "Agree — on one condition",
+                f"{actor} tilts a head slowly, letting the silence stretch just long enough to make {target} wait.\n\n"
+                f'"I\'ll accept... on one condition. No more half-truths, {target}. No more hiding behind clever phrasing while pretending none of this matters."\n\n'
+                f"Taking a deliberate half-step forward, {actor} holds {{poss}} gaze with quiet, unshakable resolve.\n\n"
+                f'"If we\'re doing this, I want to know what you\'re actually thinking."',
             ),
         ]
         o1 = _opt(*pool1[seed])
@@ -767,19 +772,23 @@ def generate_turn_choices(
         pool1 = [
             (
                 f"Lean in & tease {target} softly",
+                f"{actor} watches {target} for a beat longer than necessary, a faint, knowing smile slowly curving at the corner of the mouth.\n\n"
+                f"Every wall {target} usually keeps locked tight feels a little thinner tonight — and {actor} has no intention of pretending not to notice.\n\n"
                 f'"You know, you\'re surprisingly easy to read when you look at me like that. Were you always this bad at hiding it, or is it just around me?"\n\n'
-                f"{actor} leans in just close enough to catch the faint shift in {target}'s composure, a warm, teasing smile curving at the corner of the mouth.",
+                f"{actor} leans in just close enough to catch the faintest shift in {{poss}} breath.",
             ),
             (
-                f"Close the distance & soften the mood",
-                f'"Hey... breathe for a second. You don\'t have to carry all of this by yourself anymore."\n\n'
-                f"{actor} steps into {target}'s space and gently brushes a hand against {{poss}} sleeve, voice dropping into something quiet and unmistakably sincere.\n\n"
-                f'"Stay here with me a little longer."',
+                "Close the distance & soften the mood",
+                f"Silence settles softly between them, heavy with everything neither of them has dared to say out loud yet.\n\n"
+                f"{actor} steps gently into {target}'s space and brushes fingers lightly against {{poss}} sleeve — not demanding, not rushing, just quietly refusing to let {{obj}} carry all of it alone.\n\n"
+                f'"Hey... breathe for a second. You don\'t have to keep your guard up with me tonight."\n\n'
+                f'"Stay here a little longer."',
             ),
             (
                 f"Hold {{poss}} gaze with a quiet smile",
-                f'"Say that again — and this time, actually look at me while you say it."\n\n'
-                f"{actor} doesn't back away an inch, letting the warmth between them linger while waiting to see how {target} responds.",
+                f"{actor} doesn't step back an inch.\n\n"
+                f"Instead, {actor} lets the quiet warmth between them linger, heart beating a little faster yet completely unafraid of how close {target} is standing.\n\n"
+                f'"Say that again, {target} — and this time, actually look at me while you say it."',
             ),
         ]
         o1 = _opt(*pool1[seed])
@@ -787,20 +796,24 @@ def generate_turn_choices(
         pool1 = [
             (
                 f"Hold {{poss}} gaze & call {{poss}} bluff",
+                f"{actor} doesn't flinch.\n\n"
+                f"Not at the sharp tone, and certainly not at the way {target} is trying to measure every reaction like a game {{subj}} already expects to win. "
+                f"Folding arms loosely, {actor} holds {{poss}} gaze until a faint, amused smirk breaks the quiet between them.\n\n"
                 f'"Oh, please — you\'re trying way too hard to sound unbothered right now."\n\n'
-                f"{actor} holds {target}'s gaze without flinching, folding arms loosely as an amused smirk breaks the quiet between them. "
-                f"Whatever wall {target} was trying to keep up, {actor} has no intention of stepping around it politely.\n\n"
-                f'"Go on, then. Tell me what you\'re actually hoping I\'ll do."',
+                f'"Go on, then, {target}. Tell me what you\'re actually hoping I\'ll do."',
             ),
             (
                 f"Match {{poss}} sarcasm playfully",
                 f'"Bold of you to assume you\'ve already got me figured out, {target}."\n\n'
-                f"{actor} raises an eyebrow and takes an unhurried step closer, clearly enjoying the flicker of surprise behind {{poss}} composed expression.",
+                f"{actor} raises an eyebrow and takes an unhurried step closer, completely unfazed by the chilly atmosphere. "
+                f"There's a tiny flicker of surprise behind {target}'s composed expression — brief, almost invisible, yet enough to make {actor}'s smile widen.\n\n"
+                f'"Careful. Underestimating me has a habit of getting very inconvenient for people."',
             ),
             (
                 f"Surprise {target} with a sudden smile",
+                f"{actor} lets out a soft, unexpected laugh under a breath, breaking the stiff tension before {target} can build it any higher.\n\n"
                 f'"Honestly? I was expecting a much colder lecture than that. Are you losing your edge, or are you actually enjoying this?"\n\n'
-                f"{actor} laughs softly under a breath and leans casually against the nearest edge, watching {target} with bright, unguarded curiosity.",
+                f"Leaning casually against the nearest edge, {actor} watches {target} with bright, unguarded curiosity — clearly waiting to see how {{subj}} recovers.",
             ),
         ]
         o1 = _opt(*pool1[seed])
@@ -809,19 +822,23 @@ def generate_turn_choices(
         pool2 = [
             (
                 "Answer honestly & flip the question",
+                f"{actor} pauses, looking down for half a second before letting out a quiet, candid breath.\n\n"
+                f"There's no point dressing it up in polished excuses anymore — not with {target} watching this closely.\n\n"
                 f'"If you really want the honest answer? I\'m making half of this up as I go — and somehow it\'s still working."\n\n'
-                f"{actor} lets out a quiet, candid breath and looks straight back at {target}, dropping the usual act for a heartbeat.\n\n"
+                f"{actor} lifts eyes straight back to {target}, dropping the act for a heartbeat.\n\n"
                 f'"Your turn, {target}. Why are you watching me so closely?"',
             ),
             (
                 f"Dodge the question & tease {target}",
+                f"{actor} lingers for a beat, letting the question hang in the air between them like a quiet dare.\n\n"
                 f'"Wouldn\'t you like to know? Where\'s the fun if I hand you every answer on a silver platter?"\n\n'
-                f"{actor} flashes a knowing glance over a shoulder, deliberately leaving just enough mystery hanging in the air to pull {target} in.",
+                f"Flashing a knowing glance over a shoulder, {actor} takes a slow half-step away — deliberately leaving just enough mystery in the silence to pull {target} closer instead of pushing {{obj}} off.",
             ),
             (
                 "Give a quiet, heartfelt reply",
+                f"For a moment, {actor} almost reaches for another sarcastic deflection — then stops.\n\n"
                 f'"...Because for once, I didn\'t want to run away from what happens next."\n\n'
-                f"The words come out softer than {actor} meant them to. Silence settles around them as {actor} waits to see whether {target} will mock it — or meet it halfway.",
+                f"The words come out quieter and far more honest than {actor} intended. Silence settles gently around them as {actor} waits to see whether {target} will mock it — or finally meet it halfway.",
             ),
         ]
         o2 = _opt(*pool2[(seed + 1) % 3])
@@ -829,19 +846,24 @@ def generate_turn_choices(
         pool2 = [
             (
                 f"Ask what {{subj}}{{be_contr}} protecting",
-                f'"You don\'t guard yourself like that for no reason, {target}. Every time we get close to the truth, you put that wall right back up."\n\n'
-                f"{actor} softens the tone and takes a quiet step closer, close enough to read the slightest flicker in {target}'s eyes before {{subj}} can hide it.\n\n"
+                f"{actor} studies {target} in silence for a long second.\n\n"
+                f"Not the sharp words. Not the intimidating posture. Just the quiet, unmistakable way {target} always puts a wall back up the exact moment anything gets too close to real.\n\n"
+                f'"You don\'t guard yourself like that for no reason, {target}. Every time we get close to the truth, you pull back."\n\n'
+                f"Stepping just close enough to catch the faintest flicker in {{poss}} eyes before {{subj}} can hide it, {actor} lowers a voice.\n\n"
                 f'"What are you really trying to protect?"',
             ),
             (
                 f"Press {target} for the real story",
-                f'"Stop talking in riddles and just tell me. Whatever is coming, I\'d rather face it with my eyes open."\n\n'
-                f"{actor} holds ground steadily, refusing to let {target} deflect the moment with another careful half-truth.",
+                f"{actor} doesn't look away, refusing to let the moment slip past under another careful half-truth.\n\n"
+                f'"Stop talking in riddles and just tell me, {target}. Whatever is coming, I\'d rather face it with my eyes open than be kept in the dark for my own good."\n\n'
+                f"The quiet determination in {actor}'s stance leaves no room for easy evasion.",
             ),
             (
-                "Lower your voice & read between the lines",
-                f'"Wait... you\'re not warning me off because you think I\'ll fail. You\'re worried about what happens if I don\'t."\n\n'
-                f"{actor} watches {target}'s reaction closely, letting the quiet realization hang between them.",
+                "Read between the lines softly",
+                f"Something clicks quietly in {actor}'s chest, and the tension in {{poss}} shoulders eases by a fraction.\n\n"
+                f'"Wait... you\'re not warning me off because you think I\'ll fail."\n\n'
+                f"{actor} steps a little closer, watching {target}'s reaction carefully as the realization hangs unspoken between them.\n\n"
+                f'"You\'re worried about what happens if I don\'t."',
             ),
         ]
         o2 = _opt(*pool2[(seed + 1) % 3])
@@ -849,19 +871,21 @@ def generate_turn_choices(
         pool2 = [
             (
                 f"Ask what's really on {{poss}} mind",
-                f'"You\'ve had that look in your eyes for the last five minutes — like you\'re calculating ten steps ahead and still not sure about one of them."\n\n'
-                f"{actor} tilts a head curiously, stepping a fraction closer to {target}.\n\n"
-                f'"Drop the rehearsed answer for once. What are you actually thinking?"',
+                f"{actor} notices it immediately — that quiet, distant flicker behind {target}'s eyes, as if {{subj}} {{be}} already ten steps ahead and still hesitating over one single variable.\n\n"
+                f"Tilting a head curiously, {actor} steps a fraction closer, letting the silence between them soften.\n\n"
+                f'"Drop the rehearsed answer for once, {target}. What are you actually thinking right now?"',
             ),
             (
                 f"Invite {target} to open up a little",
-                f'"You always make everything sound so effortless, {target}. Tell me something real — what do you actually want out of tonight?"\n\n'
-                f"{actor} studies {{obj}} quietly, giving {target} space to answer without any of the usual pressure.",
+                f'"You always make everything sound so effortless, {target} — like nothing ever gets under your skin."\n\n'
+                f"{actor} studies {{obj}} quietly, giving {target} space to answer without any of the usual pressure or performance.\n\n"
+                f'"Tell me something real for once. What do you actually want out of tonight?"',
             ),
             (
                 f"Catch a subtle detail about {target}",
                 f'"Hold on — don\'t look away yet. You just hesitated."\n\n'
-                f"{actor} notices the tiny shift in {target}'s posture and smiles faintly, curiosity winning out over caution.",
+                f"{actor} catches the tiny shift in {target}'s posture and smiles faintly, curiosity winning out over caution as {{actor}} leans in a touch closer.\n\n"
+                f'"Come on. Whatever just crossed your mind — say it."'.replace("{{actor}}", actor),
             ),
         ]
         o2 = _opt(*pool2[(seed + 1) % 3])
@@ -870,18 +894,19 @@ def generate_turn_choices(
         pool3 = [
             (
                 "Stand your ground & push back",
-                f'"Don\'t try to intimidate me, {target}. You should know by now that backing down isn\'t really my style."\n\n'
-                f"{actor} stands firm without giving up an inch of ground, chin lifted and eyes locked steadily onto {{obj}} as the air crackles between them.",
+                f"{actor} lifts a chin slowly and refuses to give up a single inch of ground.\n\n"
+                f"The air between them crackles, sharp and electric, yet {actor}'s gaze stays locked steadily onto {target} without a trace of hesitation.\n\n"
+                f'"Don\'t try to intimidate me, {target}. You should know by now that backing down isn\'t really my style."',
             ),
             (
                 f"Turn the tables on {target}",
                 f'"Interesting theory. Too bad you forgot one small detail — I\'m not the one cornered here."\n\n'
-                f"{actor} steps right past {target}'s warning with calm defiance, watching to see whether {{subj}} will actually try to stop it.",
+                f"{actor} steps right past {target}'s warning with calm, effortless defiance, glancing back just enough to see whether {{subj}} will actually try to stop it.",
             ),
             (
                 "Call a tense truce for now",
-                f'"Look — we can keep trading threats all night, or we can actually get through this alive first. Your choice."\n\n'
-                f"{actor} exhales slowly and lowers a guard just a fraction, keeping sharp eyes on {target}.",
+                f"{actor} exhales slowly, letting the sharp edge drop by just a fraction while keeping watchful eyes on {target}.\n\n"
+                f'"Look — we can keep trading threats in the dark all night, or we can actually get through this in one piece first. Your choice, {target}."',
             ),
         ]
         o3 = _opt(*pool3[(seed + 2) % 3])
@@ -890,16 +915,18 @@ def generate_turn_choices(
             (
                 f"Brush past {target} to see if {{subj}} stops you",
                 f'"Well, if you\'re really going to pretend you have nothing else to say, I guess I\'ll head out before I overstay my welcome."\n\n'
-                f"{actor} turns smoothly and brushes just past {target}'s shoulder with a faint, knowing half-smile — clearly testing whether {{subj}} will reach out and catch a wrist.",
+                f"{actor} turns smoothly and brushes just past {target}'s shoulder — slow enough to feel the warmth, close enough to hear {{poss}} breath hitch — clearly testing whether {{subj}} will finally reach out and catch a wrist.",
             ),
             (
-                f"Whisper a daring challenge",
-                f'"Keep staring at me like that and I might start thinking you actually missed me."\n\n'
-                f"{actor} murmurs it just loud enough for {target} to hear, then takes a playful step back before {{subj}} can recover.",
+                "Whisper a daring challenge",
+                f"{actor} leans in just close enough for the words to land like a quiet spark against the silence.\n\n"
+                f'"Keep staring at me like that, {target}, and I might start thinking you actually missed me."\n\n'
+                f"Then, with a playful half-smile, {actor} takes a slow step back before {{subj}} can recover.",
             ),
             (
                 "Pretend to leave — then look back",
-                f"{actor} takes two slow steps toward the doorway, pauses with a hand on the frame, and glances back over a shoulder at {target}.\n\n"
+                f"{actor} takes two unhurried steps toward the doorway, letting the quiet stretch until it almost snaps.\n\n"
+                f"Pausing with a hand resting lightly on the frame, {actor} glances back over a shoulder at {target}.\n\n"
                 f'"...Are you coming, or are you really going to let me walk away?"',
             ),
         ]
@@ -909,18 +936,19 @@ def generate_turn_choices(
             (
                 f"Act unbothered & test {{poss}} reaction",
                 f'"Suit yourself, {target}. I wasn\'t asking for your permission — or your approval — anyway."\n\n'
-                f"{actor} turns half-away with an unbothered shrug, pretending to lose interest while glancing back just enough to catch {target}'s reaction.",
+                f"{actor} turns half-away with an unbothered shrug, pretending to lose interest completely while glancing back just enough to catch the shift in {target}'s expression.",
             ),
             (
                 "Change the pace & take the lead",
-                f'"Tch — fine, if you\'re just going to stand there analyzing me, I\'m moving on without you."\n\n'
-                f"{actor} brushes past {target} with sudden determination, heading straight toward the next doorway — though not quite fast enough to leave {{obj}} behind.\n\n"
+                f'"Tch — fine, if you\'re just going to stand there analyzing me all night, I\'m moving on without you."\n\n'
+                f"{actor} brushes past {target} with sudden, breezy determination, heading straight toward the next doorway — though deliberately not fast enough to leave {{obj}} behind.\n\n"
                 f'"Well? Coming or not?"',
             ),
             (
                 f"Keep a cool distance & watch {target}",
+                f"{actor} leans back calmly with a composed half-smile, refusing to rush the silence.\n\n"
                 f'"Noted. Let\'s see how long that confidence lasts once things actually get interesting."\n\n'
-                f"{actor} leans back calmly with a composed half-smile, letting {target} make the next move.",
+                f"With quiet poise, {actor} leaves the next move entirely in {target}'s hands.",
             ),
         ]
         o3 = _opt(*pool3[(seed + 2) % 3])

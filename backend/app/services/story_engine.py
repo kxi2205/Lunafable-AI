@@ -537,7 +537,7 @@ async def generate_story_turn(
         raw, provider = await generate_raw_text(
             system_prompt=system_prompt,
             history=call_history,
-            max_tokens=900,
+            max_tokens=1350,
             temperature=0.85 if attempt == 0 else 0.9,
         )
         if raw:

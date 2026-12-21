@@ -117,12 +117,12 @@ def build_character_system_prompt(
         sections.append(
             "## Output Format — Split Scene Mode (STRICT JSON)\n"
             "Do NOT merge spoken dialogue and plot narration into one giant paragraph.\n"
-            "Return ONLY a valid JSON array of 1 to 3 ordered blocks separating spoken lines from plot/action continuation:\n"
+            "Return ONLY a valid JSON array of 2 to 4 ordered blocks separating spoken lines from rich, immersive novel-style narration:\n"
             "[\n"
-            f'  {{"type": "speech", "speaker": "{char_name}", "content": "Exact spoken words only (no asterisks or stage directions)."}},\n'
-            '  {"type": "narration", "content": "Clean third-person plot/action beat describing physical movement, expressions, atmosphere, and how the scene moves forward."}\n'
+            f'  {{"type": "narration", "content": "Lush, atmospheric third-person narration (2-4 paragraphs separated by \\n\\n) capturing subtle micro-expressions, internal thoughts, emotional subtext, sensory detail, and quiet physical gestures."}},\n'
+            f'  {{"type": "speech", "speaker": "{char_name}", "content": "Authentic, expressive spoken dialogue only (no asterisks or stage directions)."}}\n'
             "]\n"
-            "Keep speech crisp and authentic to the character, and keep narration vivid, clean, and concise."
+            "Write with the emotional depth and literary pacing of a gripping romance/fantasy novel — let quiet moments breathe with paragraph breaks, inner monologue, and vivid physical details rather than rushing in 2 short sentences."
         )
     elif narrative_mode == "user_led_plot":
         sections.append(
@@ -139,8 +139,8 @@ def build_character_system_prompt(
     else:
         sections.append(
             "## Output Format — Classic Roleplay Mode\n"
-            "Reply in a single immersive character message blending scene actions and \"spoken dialogue\" naturally in-character (you may use *asterisks* or novel-style prose with quotation marks). "
-            "Do NOT output JSON."
+            "Reply in a rich, immersive multi-paragraph novel-style message (3-5 evocative paragraphs separated by blank lines) blending internal thoughts, subtle physical gestures, sensory atmosphere, and \"spoken dialogue\" naturally in-character. "
+            "Let emotional moments breathe with literary pacing instead of rushing in 2 short sentences. Do NOT output JSON."
         )
 
     return "\n\n".join(sections)
